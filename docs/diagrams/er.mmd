@@ -1,0 +1,13 @@
+erDiagram
+  USER ||--o| CART : owns
+  USER ||--o{ ORDER : places
+  CART ||--o{ CART_ITEM : contains
+  PRODUCT ||--o{ CART_ITEM : referenced_by
+  ORDER ||--o{ ORDER_LINE : contains
+  PRODUCT ||--o{ ORDER_LINE : referenced_by
+  PRODUCT ||--o{ INVENTORY_MOVEMENT : tracked_by
+  ORDER ||--o{ INVENTORY_MOVEMENT : caused_by 
+
+
+
+  

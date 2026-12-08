@@ -1,0 +1,23 @@
+@startuml
+left to right direction
+actor Customer
+actor Administrator
+rectangle "NexusTech Platform" {
+  usecase "Browse and search products" as UC1
+  usecase "Manage cart" as UC2
+  usecase "Register / log in (email or Google)" as UC3
+  usecase "Place order" as UC4
+  usecase "Cancel order" as UC5
+  usecase "Manage products and stock" as UC6
+  usecase "Confirm order" as UC7
+  usecase "View revenue and low-stock report" as UC8
+}
+Customer --> UC1
+Customer --> UC2
+Customer --> UC3
+Customer --> UC4
+Customer --> UC5
+Administrator --> UC6
+Administrator --> UC7
+Administrator --> UC8
+@enduml 

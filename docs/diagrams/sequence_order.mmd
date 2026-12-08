@@ -1,0 +1,18 @@
+sequenceDiagram
+  participant C as Customer (Angular client)
+  participant API as Express API
+  participant DB as MongoDB (transaction)
+  participant M as Mail service
+  C->>API: POST /api/v1/cart/items
+  API->>DB: Check stock, upsert cart
+  DB-->>API: Cart updated
+  C->>API: POST /api/v1/orders (JWT)
+  API->>DB: Start transaction
+  API->>DB: Reserve stock per line (conditional update)
+  API->>DB: Create order (pending), clear cart
+  API->>DB: Commit
+  API-->>C: 201 Order pending
+  C->>API: POST /api/v1/orders/:id/confirm (admin)
+  API->>DB: Confirm order, convert reserved to sold
+  API->>M: Send confirmation email
+  API-->>C: Order confirmed   

@@ -1,0 +1,14 @@
+@startuml
+class User { email; name; role; googleSub; passwordHash }
+class Product { sku; name; brand; category; price; stock; reserved; status }
+class Cart { items[] }
+class Order { total; status; shippingAddress; confirmationSentAt }
+class OrderLine { sku; name; unitPrice; quantity }
+class InventoryMovement { delta; reason }
+User "1" -- "0..1" Cart
+Cart "1" *-- "*" Product : items (quantity)
+Order "1" *-- "*" OrderLine
+OrderLine "*" -- "1" Product
+User "1" -- "*" Order
+Product "1" -- "*" InventoryMovement
+@enduml 
